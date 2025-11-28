@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export default function Testimonials() {
   const testimonials = [
     {
@@ -5,7 +7,7 @@ export default function Testimonials() {
       author: {
         name: "Sarah Chen",
         handle: "sarahchen",
-        imageUrl: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face",
+        imageUrl: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&h=150&fit=crop&crop=face&auto=format",
         role: "Product Manager at TechCorp",
       },
     },
@@ -14,7 +16,7 @@ export default function Testimonials() {
       author: {
         name: "Michael Rodriguez",
         handle: "mrodriguez",
-        imageUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
+        imageUrl: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&h=150&fit=crop&crop=face&auto=format",
         role: "Engineering Lead at StartupXYZ",
       },
     },
@@ -23,7 +25,7 @@ export default function Testimonials() {
       author: {
         name: "Emily Johnson",
         handle: "emilyj",
-        imageUrl: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face",
+        imageUrl: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&h=150&fit=crop&crop=face&auto=format",
         role: "CEO at DesignStudio",
       },
     },
@@ -48,13 +50,15 @@ export default function Testimonials() {
                 className="rounded-2xl bg-white dark:bg-gray-800 p-8 shadow-lg ring-1 ring-gray-900/5 dark:ring-white/10 transition-all hover:shadow-xl"
               >
                 <blockquote className="text-gray-900 dark:text-white">
-                  <p className="text-base leading-7">"{testimonial.body}"</p>
+                  <p className="text-base leading-7">&quot;{testimonial.body}&quot;</p>
                 </blockquote>
                 <figcaption className="mt-6 flex items-center gap-x-4">
-                  <img
+                  <Image
                     className="h-12 w-12 rounded-full bg-gray-50 dark:bg-gray-700 object-cover"
                     src={testimonial.author.imageUrl}
                     alt={testimonial.author.name}
+                    width={48}
+                    height={48}
                   />
                   <div className="flex-1 min-w-0">
                     <div className="font-semibold text-gray-900 dark:text-white truncate">{testimonial.author.name}</div>

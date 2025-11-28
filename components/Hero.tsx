@@ -1,4 +1,14 @@
+import Image from "next/image";
+
 export default function Hero() {
+  const heroImages = [
+    "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop&auto=format",
+    "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=300&fit=crop&auto=format",
+    "https://images.unsplash.com/photo-1551434678-e076c223a692?w=400&h=300&fit=crop&auto=format",
+    "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop&auto=format",
+    "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop&auto=format",
+    "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=300&fit=crop&auto=format",
+  ];
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
       <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
@@ -33,12 +43,18 @@ export default function Hero() {
           <div className="mx-auto max-w-5xl">
             <div className="rounded-3xl bg-gradient-to-br from-indigo-900/40 via-blue-900/30 to-purple-900/40 dark:from-indigo-950/60 dark:via-blue-950/50 dark:to-purple-950/60 p-6 sm:p-8 lg:p-10 ring-1 ring-white/10 dark:ring-white/5 shadow-2xl backdrop-blur-sm">
               <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
-                {[1, 2, 3, 4, 5, 6].map((item) => (
+                {heroImages.map((imageUrl, index) => (
                   <div
-                    key={item}
-                    className="group relative rounded-2xl bg-gradient-to-br from-gray-800/60 via-gray-800/50 to-gray-900/60 dark:from-gray-800/40 dark:via-gray-800/30 dark:to-gray-900/40 p-4 sm:p-5 lg:p-6 ring-1 ring-white/10 dark:ring-white/5 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02]"
+                    key={index}
+                    className="group relative rounded-2xl bg-gradient-to-br from-gray-800/60 via-gray-800/50 to-gray-900/60 dark:from-gray-800/40 dark:via-gray-800/30 dark:to-gray-900/40 p-4 sm:p-5 lg:p-6 ring-1 ring-white/10 dark:ring-white/5 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02] overflow-hidden"
                   >
-                    <div className="h-24 sm:h-28 lg:h-32 w-full rounded-lg bg-gradient-to-br from-blue-500/20 via-indigo-500/20 to-purple-500/20 dark:from-blue-600/15 dark:via-indigo-600/15 dark:to-purple-600/15 ring-1 ring-white/5"></div>
+                    <Image
+                      src={imageUrl}
+                      alt={`TaskFlow feature ${index + 1}`}
+                      width={400}
+                      height={300}
+                      className="h-24 sm:h-28 lg:h-32 w-full rounded-lg object-cover ring-1 ring-white/5"
+                    />
                   </div>
                 ))}
               </div>
